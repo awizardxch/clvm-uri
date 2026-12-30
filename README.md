@@ -47,6 +47,16 @@ It needs no change to consensus, and no new puzzle.
 
 Both readers run programs themselves, and don't use Chia's CLVM. A third one, in Rust, is [proposed for the Sage wallet](https://github.com/xch-dev/sage/pull/1162).
 
+## Try it
+
+The example is published on testnet11, in block 5,165,426. With Node 22 and nothing else:
+
+```
+node example/read.mjs clvm://ef012db41a84f618e174c9b086be18e3f8ee558ce9b216ee7f32b6a2a3ef8d3d/42.svg testnet11 > 42.svg
+```
+
+Any other number works too, and `42.json` is the metadata. The coins hold 1,145 bytes, which make all of the pictures.
+
 ## Reading
 
 ```js
