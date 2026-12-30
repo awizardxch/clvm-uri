@@ -12,7 +12,7 @@ An NFT has the hash of its picture and metadata, but the files themselves are on
 
 This picture is `42.svg` of the [example](example/dots.clsp). One program of about 1 KB makes every picture of that collection, and the metadata.
 
-> **Status: draft.** The format will be proposed as a [CHIP](https://github.com/Chia-Network/chips) and can still change. Please don't use it for NFTs on mainnet yet.
+> **Status: draft.** The format is proposed as a [CHIP](https://github.com/Chia-Network/chips/pull/239) and can still change. Please don't use it for NFTs on mainnet yet.
 
 ## How it works
 
@@ -45,7 +45,7 @@ It needs no change to consensus, and no new puzzle.
 | [`example/`](example) | A small generative collection in Chialisp |
 | [`test-vectors/`](test-vectors) | 93 URIs, and what each stands for |
 
-Both readers run programs themselves, and don't use Chia's CLVM. A third one, in Rust, is written for the [Sage](https://github.com/xch-dev/sage) wallet.
+Both readers run programs themselves, and don't use Chia's CLVM. A third one, in Rust, is [proposed for the Sage wallet](https://github.com/xch-dev/sage/pull/1162).
 
 ## Reading
 
