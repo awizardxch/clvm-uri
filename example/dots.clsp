@@ -1,0 +1,30 @@
+; Draws a collection: "42.svg" is a picture, and "42.json" its metadata. HEAD is a file that all pictures share.
+; It may only use operators that clvm:// programs have, so there are no signatures, curves or softfork.
+(mod (NAME HEAD)
+  (include *standard-cl-21*)
+
+  (defun decimal (n) (if (> n 9) (concat (decimal (/ n 10)) (+ 48 (r (divmod n 10)))) (+ 48 n)))
+
+  ; One byte of the seed, as text, after `less` made it smaller and `more` was added
+  (defun some (seed at less more) (decimal (+ more (/ (logand 255 (substr seed at (+ at 1))) less))))
+
+  (defun circles (seed at)
+    (if (> 32 at)
+      (concat "<circle cx='" (some seed at 1 0) "' cy='" (some seed (+ at 1) 1 0) "' r='" (some seed (+ at 2) 4 8)
+              "' fill='hsl(" (some seed (+ at 3) 1 0) " 80% 60%)'/>" (circles seed (+ at 4)))
+      ()))
+
+  (defun picture (number head) (concat head (circles (sha256 "dots" number) 0) "</svg>"))
+
+  (defun metadata (number)
+    (concat '{"format":"CHIP-0007","name":"Dots #' number '","description":"Eight circles that a program on chain draws.",'
+            '"sensitive_content":false,"collection":{"id":"dots","name":"Dots"}}'))
+
+  (defun file (name end head)
+    (if (= (substr name end) ".svg")
+      (picture (substr name 0 end) head)
+      (if (= (substr name (- end 1)) ".json")
+        (metadata (substr name 0 (- end 1)))
+        (x))))
+
+  (file NAME (- (strlen NAME) 4) HEAD))

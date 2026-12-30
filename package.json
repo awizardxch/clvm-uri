@@ -1,0 +1,13 @@
+{
+  "name": "clvm-uri",
+  "version": "0.1.0",
+  "description": "Reads clvm:// URIs: files that a program on the Chia blockchain makes",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./js/clvm-uri.js",
+    "./coinset": "./js/coinset.js"
+  },
+  "files": ["js"],
+  "private": true
+}
